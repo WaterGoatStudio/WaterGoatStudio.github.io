@@ -74,9 +74,18 @@ p { margin: 0; }
 /* Sections */
 .section { display: flex; flex-direction: column; gap: 1.5rem; padding-block: 3.5rem 1.5rem; }
 .section.last { padding-bottom: 4rem; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15.625rem, 1fr)); gap: 1.5rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.5rem; }
 .card { display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 3px solid var(--outline); border-radius: 1.125rem; }
 .card > img { width: 100%; border-bottom: 3px solid var(--outline); }
+/* The first game gets a wide card of its own; the picture sits beside the words when there is room */
+.sub { margin-top: .75rem; }
+.card h4 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 1.5rem; line-height: 1.08; }
+@media (min-width: 44rem) {
+  .card.feature { display: grid; grid-template-columns: 1fr 1fr; }
+  .card.feature > img { height: 100%; object-fit: cover; border-bottom: 0; border-right: 3px solid var(--outline); }
+  .card.feature .card-body { justify-content: center; padding: 2rem; }
+  .card.feature .chip { margin-top: .5rem; }
+}
 .card-body { flex: 1; display: flex; flex-direction: column; gap: .625rem; padding: 1.25rem 1.375rem 1.375rem; }
 .chip { align-self: flex-start; margin-top: auto; padding: .3125rem .875rem; border: 2px solid var(--outline); border-radius: 999px; background: var(--yellow); font-size: .9375rem; font-weight: 700; }
 .chip.next { background: var(--glass); }
@@ -89,7 +98,7 @@ p { margin: 0; }
 .promises svg { width: 2.5rem; height: 2.5rem; }
 .promises b { color: #fff; font-size: 1.25rem; }
 
-.contacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(15.625rem, 1fr)); gap: 1rem 1.25rem; }
+.contacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem 1.25rem; }
 .contacts > div { display: flex; flex-direction: column; gap: .125rem; }
 .contacts a, .prose a.big { display: inline-block; padding-block: .625rem; overflow-wrap: anywhere; }
 
