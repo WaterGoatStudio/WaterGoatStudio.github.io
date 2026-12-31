@@ -53,7 +53,8 @@ p { margin: 0; }
 .nav { display: flex; flex-wrap: wrap; gap: 0 .25rem; font-weight: 700; }
 .nav a { padding: .625rem .5625rem; text-decoration: none; }
 .nav a:hover, .nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .2em; }
-.sea-top { width: 100%; height: 6rem; object-fit: cover; object-position: left top; }
+/* The wave repeats sideways, so it keeps its shape on a screen of any width */
+.sea-top { height: 6rem; background: url("../img/sea-top.svg") left top / auto 6rem repeat-x; }
 
 /* The deep-blue block under the water line */
 .hero, .pagehead { background: linear-gradient(var(--sea), var(--sea-deep)); color: #fff; }
